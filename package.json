@@ -1,0 +1,11 @@
+{
+  "name": "wp-template",
+  "private": true,
+  "scripts": {
+    "build": "sass --no-source-map --style=compressed sass/style.scss css/style.css",
+    "watch": "sass --no-source-map --watch sass/style.scss css/style.css"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

@@ -1,0 +1,397 @@
+@use '../foundation/variable' as v;
+
+.l-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 118px;
+  z-index: 100;
+
+  // FV上に重なるので背景は透明スタート
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+
+  // スクロール後に背景を付ける（JSで .is-scrolled を付与）
+  &.is-scrolled,
+  &--page {
+    background-color: v.$color-white;
+
+    .l-header__logo-white { display: none; }
+    .l-header__logo-black { display: block; }
+
+    .l-header__hamburger-line {
+      background-color: v.$color-black;
+    }
+    .l-header__hamburger-text {
+      color: v.$color-black;
+    }
+  }
+
+  @media screen and (max-width: v.$bp-tb-max) {
+    height: 45px;
+    padding-top: 8px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 23px 0 30px;
+    gap: 36px;
+
+    @media screen and (max-width: v.$bp-tb-max) {
+      padding: 0 5px 0 12px;
+    }
+
+    body.is-drawerActive & {
+      gap: 47px;
+    }
+  }
+
+  &__logo {
+    width: 250px;
+    flex-shrink: 0;
+
+    @media screen and (max-width: v.$bp-tb-max) {
+      width: 150px;
+      height: 40px;
+      padding-top: 3px;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__logo-black {
+    display: none;
+  }
+
+  body.is-drawerActive & {
+    .l-header__logo-white { display: none; }
+    .l-header__logo-black { display: block; }
+  }
+
+  // PCナビは非表示（ハンバーガーメニューのみ）
+  &__nav {
+    display: none;
+  }
+
+  // CTAボタングループ
+  &__cta {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: auto;
+
+    @media screen and (max-width: v.$bp-tb-max) {
+      display: none;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    // 募集要項ボタン（黒）
+    &--black {
+      background-color: v.$color-black;
+      color: v.$color-white;
+      padding: 14px 35px;
+    }
+
+    // ENTRYボタン（ゴールド）
+    &--gold {
+      background-color: v.$color-gold-light;
+      color: v.$color-white;
+      font-weight: 400;
+      padding: 14px 41px;
+    }
+  }
+
+  // ハンバーガーボタン
+  &__hamburger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding-top: 4px;
+    color: v.$color-white;
+
+    @media screen and (max-width: v.$bp-tb-max) {
+      margin-left: auto;
+      
+    }
+  }
+
+  &__hamburger-line {
+    display: block;
+    width: 52px;
+    height: 2px;
+    background-color: v.$color-white;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+
+
+    @media screen and (max-width: v.$bp-tb-max) {
+      width: 32px;
+      height: 2px;
+    }
+
+    & + & {
+      margin-top: 14px;
+    }
+
+    @media screen and (max-width: v.$bp-tb-max) {
+      & + & {
+        margin-top: 7px;
+      }
+    }
+  }
+
+  &__hamburger-text {
+    margin-top: 6px;
+    font-size: 12px;
+    color: v.$color-white;
+    @media screen and (max-width: v.$bp-tb-max) {
+      font-size: 10px;
+      letter-spacing: normal;
+      margin-top: 1px;
+    }
+  }
+
+  // ハンバーガー　is-active時
+  &__hamburger.is-active {
+    padding-top: 10px;
+    padding-inline: 0;
+
+    .l-header__hamburger-line {
+      background-color: v.$color-black;
+    }
+    .l-header__hamburger-text {
+      opacity: 0;
+    }
+    .l-header__hamburger-line:nth-child(1) {
+      transform: translateY(16px) rotate(45deg);
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        transform: translateY(9px) rotate(45deg);
+      }
+    }
+    .l-header__hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .l-header__hamburger-line:nth-child(3) {
+      transform: translateY(-16px) rotate(-45deg);
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+    }
+  }
+}
+
+.l-hamburger-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: v.$color-beige;
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    overflow-y: auto;
+  
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+  
+    &__inner {
+      display: flex;
+      height: 100%;
+      min-height: 100vh;
+  
+      @media screen and (max-width: v.$bp-tb-max) {
+        flex-direction: column;
+      }
+    }
+  
+    // 左エリア（PC用ロゴ）
+    &__logo-area {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 120px 64px 60px 40px;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 407px;
+        background-color: v.$color-gold-light;
+      }
+  
+      @media screen and (max-width: v.$bp-tb-max) {
+        display: none;
+      }
+    }
+  
+    &__logo {
+      width: 100%;
+      max-width: 250px;
+      padding-bottom: 60px;
+
+      img {
+        width: 100%;
+      }
+    }
+  
+    // 右エリア（ナビ）
+    &__nav {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      padding: 208px 104px 208px 63px;
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        width: 100%;
+        height: 100vh;
+        padding: 90px 12px 32px;
+        overflow: hidden;
+      }
+    }
+  
+    // ナビリスト：縦3行×2列
+    &__list {
+      display: grid;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      column-gap: 30px;
+      margin-bottom: 50px;
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        grid-template-rows: none;
+        grid-auto-flow: row;
+        gap: 0;
+        margin-bottom: 53px;
+      }
+    }
+  
+    &__item {
+      border-bottom: 1px solid v.$color-gold-light;
+      max-width: 248px;
+      width: 100%;
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        max-width: none;
+      }
+
+      &:first-child,
+      &:nth-child(4) {
+        border-top: 1px solid v.$color-gold-light;
+      }
+    }
+  
+    &__link {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 0;
+      transition: opacity 0.3s ease;
+  
+      &:hover {
+        opacity: 0.6;
+      }
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        padding: 12px 0 11px;
+      }
+    }
+
+    &__link-en {
+      font-family: 'Viga', sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: v.$color-black;
+      margin-bottom: 12px;
+      line-height: 1;
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        font-size: 18px;
+        margin-bottom: 11px;
+      }
+    }
+
+    &__link-ja {
+      font-size: 16px;
+      font-weight: 700;
+      color: v.$color-black;
+      line-height: 1;
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        font-size: 12px;
+        padding-left: 1px;
+      }
+    }
+  
+    // CTAボタン
+    &__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+
+      @media screen and (max-width: v.$bp-tb-max) {
+        gap: 12px;
+      }
+    }
+  
+    &__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 248px;
+      min-height: 42px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+  
+      &--black {
+        background-color: v.$color-black;
+        color: v.$color-white;
+      }
+  
+      &--gold {
+        background-color: v.$color-gold-light;
+        color: v.$color-white;
+        font-weight: 400;
+      }
+    }
+  }
+  
+  body.is-drawerActive {
+    overflow: hidden;
+  }
