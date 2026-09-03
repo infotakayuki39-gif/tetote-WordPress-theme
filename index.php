@@ -1,3 +1,4 @@
 <?php get_header(); ?>
-<main>テスト</main>
+<main>
+</main>
 <?php get_footer(); ?>
