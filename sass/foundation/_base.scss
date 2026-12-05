@@ -16,3 +16,9 @@ body {
     padding: 0 16px;
   }
 }
+
+// reCAPTCHA v3 バッジ（CF7により body 直下へ動的に挿入される）
+.grecaptcha-badge {
+  bottom: 14px !important;
+  right: 14px !important;
+}

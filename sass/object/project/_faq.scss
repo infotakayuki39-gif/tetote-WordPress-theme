@@ -4,7 +4,7 @@
 // faq.html — よくある質問
 // =====================================================
 .p-faq {
-  padding-block: 142px 139px;
+  padding-block: 145px 139px;
   background-color: v.$color-white;
 
   @media screen and (max-width: v.$bp-tb-max) {
@@ -55,7 +55,7 @@
       transform: translateY(-50%);
       width: 20px;
       height: 20px;
-      background-image: url('/images/arrow-bottom.svg');
+      background-image: url('../images/arrow-bottom.svg');
       background-size: contain;
       background-repeat: no-repeat;
     }

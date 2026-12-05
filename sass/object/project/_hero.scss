@@ -1,4 +1,4 @@
-@use '../../foundation/variable' as v;
+ @use '../../foundation/variable' as v;
 
 .p-hero {
   position: relative;
@@ -31,7 +31,7 @@
     }
 
     &--1 {
-      background-image: url('/images/fv01.jpg');
+      background-image: url('/wp-content/themes/wp-template/images/fv01.jpg');
       background-position: center center;
 
       @media screen and (max-width: v.$bp-tb-max) {
@@ -40,7 +40,7 @@
     }
 
     &--2 {
-      background-image: url('/images/fv02.jpg');
+      background-image: url('/wp-content/themes/wp-template/images/fv02.jpg');
       background-position: center center;
 
       @media screen and (max-width: v.$bp-tb-max) {

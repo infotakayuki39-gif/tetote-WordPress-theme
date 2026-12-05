@@ -16,6 +16,13 @@ add_action('after_setup_theme', 'my_setup');
 
 /* CSSとJavaScriptの読み込み（Swiperはビルド済みファイルに同梱済みのため追加読み込み不要） */
 function my_script_init() {
+    wp_enqueue_style(
+    'swiper-css',
+    get_theme_file_uri('/css/swiper-bundle.min.css'),
+    [],
+    '12.2.0'
+);
+
     wp_enqueue_script(
         'main-js',
         get_theme_file_uri('/js/script.js'),
@@ -70,12 +77,12 @@ add_action('wp_footer', function () {
         return;
     }
     ?>
-    <script>
-    document.addEventListener('wpcf7mailsent', function () {
-        location.href = '/entry-thanks/';
-    }, false);
-    </script>
-    <?php
+<script>
+document.addEventListener('wpcf7mailsent', function() {
+    location.href = '/entry-thanks/';
+}, false);
+</script>
+<?php
 });
 
 /* スタッフ: ローマ字苗字フィールド（パンくず用） */
@@ -110,16 +117,15 @@ add_action('add_meta_boxes', function () {
             $seo_title = get_post_meta($post->ID, '_seo_title', true);
             $seo_desc  = get_post_meta($post->ID, '_seo_description', true);
             ?>
-            <p style="margin-bottom:4px"><label for="seo_title"><strong>SEOタイトル</strong>（空欄で記事タイトルを自動使用）</label></p>
-            <input type="text" id="seo_title" name="seo_title"
-                   value="<?php echo esc_attr($seo_title); ?>"
-                   placeholder="例: 新入社員研修を実施 | TETOTE採用ブログ"
-                   style="width:100%;margin-bottom:12px">
-            <p style="margin-bottom:4px"><label for="seo_description"><strong>メタディスクリプション</strong>（空欄で本文冒頭を自動使用・120字前後推奨）</label></p>
-            <textarea id="seo_description" name="seo_description" rows="3"
-                      placeholder="例: 2023年3月、新入社員向けに入社前研修を実施しました。ビジネスマナーや会社理念について学びました。"
-                      style="width:100%"><?php echo esc_textarea($seo_desc); ?></textarea>
-            <?php
+<p style="margin-bottom:4px"><label for="seo_title"><strong>SEOタイトル</strong>（空欄で記事タイトルを自動使用）</label></p>
+<input type="text" id="seo_title" name="seo_title" value="<?php echo esc_attr($seo_title); ?>"
+    placeholder="例: 新入社員研修を実施 | TETOTE採用ブログ" style="width:100%;margin-bottom:12px">
+<p style="margin-bottom:4px"><label for="seo_description"><strong>メタディスクリプション</strong>（空欄で本文冒頭を自動使用・120字前後推奨）</label>
+</p>
+<textarea id="seo_description" name="seo_description" rows="3"
+    placeholder="例: 2023年3月、新入社員向けに入社前研修を実施しました。ビジネスマナーや会社理念について学びました。"
+    style="width:100%"><?php echo esc_textarea($seo_desc); ?></textarea>
+<?php
         },
         'post',
         'normal',

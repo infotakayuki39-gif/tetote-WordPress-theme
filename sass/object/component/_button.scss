@@ -33,7 +33,7 @@
     transform: translateY(-50%);
     width: 20px;
     height: 20px;
-    background-image: url('/images/arrow.svg');
+    background-image: url('../images/arrow.svg');
     background-repeat: no-repeat;
     background-size: contain;
 
@@ -50,7 +50,7 @@
     opacity: 1;
 
     &::after {
-      background-image: url('/images/arrow-white.svg');
+      background-image: url('../images/arrow-white.svg');
     }
   }
 }

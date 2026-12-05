@@ -91,7 +91,7 @@
       // position: relative;
       padding: 62px 40px 103px;
       text-align: center;
-      // background-image: url('/images/map01.jpg');
+      // background-image: url('../images/map01.jpg');
       // background-size: 1024px;
       // background-position: center;
 
@@ -108,12 +108,12 @@
       flex-direction: column;
       align-items: center;
       gap: 52px;
-      background-image: url('/images/map01.jpg');
+      background-image: url('../images/map01.jpg');
       background-size: 1024px;
       background-repeat: no-repeat;
 
       @media screen and (max-width: v.$bp-tb-max) {
-        background-image: url('/images/map-sp.jpg');
+        background-image: url('../images/map-sp.jpg');
         background-size: 100% auto;
         background-position: top center;
         gap: 39px;
@@ -252,7 +252,7 @@
 
 // VALUE セクション
 .p-value {
-  padding-block: 66px;
+  padding-block: 68px;
 
   @media screen and (max-width: v.$bp-tb-max) {
     padding-block: 52px;
@@ -340,7 +340,7 @@
 
 // 事業紹介
 .p-business {
-  padding-block: 63px;
+  padding-block: 60px;
 
   @media screen and (max-width: v.$bp-tb-max) {
     padding-block: 52px;
@@ -518,7 +518,7 @@
 
 // 会社概要
 .p-company {
-  padding-block: 29px 119px;
+  padding-block: 32px 119px;
 
   @media screen and (max-width: v.$bp-tb-max) {
     padding-block: 52px;

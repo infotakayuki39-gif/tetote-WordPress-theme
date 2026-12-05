@@ -12,13 +12,13 @@
       content: '';
       position: absolute;
       inset: 0;
-      background-image: url('/images/cta.jpg');
+      background-image: url('../images/cta.jpg');
       background-size: cover;
       background-position: center;
       z-index: 0;
 
       @media screen and (max-width: v.$bp-tb-max) {
-        background-image: url('/images/cta-sp.jpg');
+        background-image: url('../images/cta-sp.jpg');
       }
     }
 
@@ -80,7 +80,7 @@
     font-family: v.$font-vigo;
     font-size: 16px;
     font-weight: 700;
-    transition: opacity 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
     padding: 21px;
 
     &::after {
@@ -91,14 +91,18 @@
       transform: translateY(-50%);
       width: 16px;
       height: 16px;
-      background-image: url('/images/arrow.svg');
+      background-image: url('../images/arrow.svg');
       background-size: contain;
       background-repeat: no-repeat;
     }
 
     &:hover {
-      opacity: 0.8;
-      background-color: v.$color-gold;
+      background-color: #222;
+      color: #FAF7F1;
+
+      &::after {
+        background-image: url('../images/arrow-white.svg');
+      }
     }
 
     @media screen and (max-width: v.$bp-tb-max) {

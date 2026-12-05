@@ -25,7 +25,7 @@
     background-color: v.$color-white;
     border-radius: 10px;
     padding-top: 51px;
-    padding-bottom: 81px;
+    padding-bottom: 50px;
 
     @media screen and (max-width: v.$bp-tb-max) {
       padding-inline: 20px;
@@ -53,7 +53,7 @@
     font-weight: 700;
     color: v.$color-black;
     line-height: 1;
-    margin-bottom: 51px;
+    margin-bottom: 49px;
     text-align: center;
 
     @media screen and (max-width: v.$bp-tb-max) {
@@ -96,9 +96,12 @@
 
 
   // フォーム行
-  &__form {
-    border-top: 1px dashed v.$color-gold-light;
-    padding-top: 97px;
+  // ※ CF7が出力する実際のフォーム要素には .p-entry__form クラスが付与されないため、
+  //   実マークアップ（.wpcf7-form）にも同じスタイルを当てる
+  &__form,
+  &__wrapper .wpcf7-form {
+    border-top: 1px dotted v.$color-gold-light;
+    padding-top: 98px;
 
     @media screen and (max-width: v.$bp-tb-max) {
       padding-top: 40px;
@@ -108,7 +111,7 @@
   &__field {
     display: flex;
     align-items: flex-start;
-    gap: 24px;
+    gap: 36px;
     margin-bottom: 27px;
     
 
@@ -134,25 +137,27 @@
     }
     .p-entry__fieldset {
       gap: 15px;
-    }
-    .p-entry__checkbox-label {
-      gap: 11px;
-    }
-    .p-entry__checkbox{
-      border-radius: 0;
+
+      .wpcf7-list-item label {
+        gap: 11px;
+      }
+
+      input[type="checkbox"] {
+        border-radius: 0;
+      }
     }
   }
 
   &__label {
+    display: inline-block;
     flex-shrink: 0;
-    width: 140px;
+    width: 128px;
     font-size: 16px;
     color: v.$color-black;
     padding-top: 19px;
     line-height: 1;
 
     @media screen and (max-width: v.$bp-tb-max) {
-      width: auto;
       padding-top: 0;
     }
   }
@@ -170,7 +175,8 @@
   &__input,
   &__select,
   &__textarea {
-    width: 100%;
+    width: 575px;
+    max-width: 100%;
     background-color: v.$color-beige;
     border: 1px solid v.$color-gold;
     border-radius: 10px;
@@ -211,6 +217,23 @@
     display: flex;
     align-items: center;
     gap: 8px;
+
+    // CF7の出力は <p><span class="wpcf7-form-control-wrap">...</span><br /><span class="p-entry__birthday-suffix">...</span></p>
+    // という入れ子になり、br により強制改行されるため、pをflex化しbrを非表示にして横並びにする
+    > p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+
+      br {
+        display: none;
+      }
+    }
+
+    .wpcf7-form-control-wrap {
+      display: contents;
+    }
 
     &:first-child {
       width: 100%;
@@ -257,12 +280,29 @@
     flex-direction: column;
     gap: 12px;
     margin-top: 12px;
-    margin-left: -6px;
+    margin-left: -5px;
+
+    // CF7の出力は <p><span class="wpcf7-form-control-wrap">...</span></p> の入れ子になり、
+    // 中の各項目（.wpcf7-list-item）がfieldsetの直接の子にならず縦並び(flex-direction:column)が効かないため、
+    // 中間要素をdisplay:contentsで展開して .wpcf7-list-item を直接のflexアイテムにする
+    > p,
+    .wpcf7-form-control-wrap,
+    .wpcf7-form-control {
+      display: contents;
+    }
+
+    // CF7デフォルトCSSの余白を打ち消し、間隔はfieldsetのgapに統一する
+    .wpcf7-list-item {
+      margin: 0;
+    }
   }
 
-  // ラジオボタン
+  // ラジオボタン・チェックボックス
+  // ※ CF7の自動出力にはBEMクラスが付与されないため、
+  //   .p-entry__fieldset 配下の実マークアップ（.wpcf7-list-item label / input[type]）にも同じスタイルを当てる
   &__radio-label,
-  &__checkbox-label {
+  &__checkbox-label,
+  &__fieldset .wpcf7-list-item label {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -279,7 +319,8 @@
     }
   }
 
-  &__radio {
+  &__radio,
+  &__fieldset input[type="radio"] {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
@@ -300,7 +341,8 @@
     }
   }
 
-  &__checkbox {
+  &__checkbox,
+  &__fieldset input[type="checkbox"] {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
@@ -321,12 +363,12 @@
       outline: 2px solid v.$color-gold;
       outline-offset: 2px;
     }
+  }
 
-    &--privacy {
-      width: 16px;
-      height: 16px;
-      border-radius: 0;
-    }
+  &__checkbox {
+    width: 16px;
+    height: 16px;
+    margin-left: -1px;
   }
 
   // テキストエリア
@@ -340,20 +382,20 @@
   &__privacy {
     display: flex;
     justify-content: center;
-    margin-bottom: 57px;
+    margin-bottom: 53px;
   }
 
   &__privacy-label {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 4px;
     font-size: 14px;
     color: v.$color-black;
     cursor: pointer;
+    padding-right: 16px;
 
     span {
       margin-top: 1px;
-      margin-left: -6px;
     }
   }
 
@@ -412,9 +454,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    max-width: 256px;
-    padding: 14px 40px;
+    width: 256px;
+    max-width: 100%;
+    height: 56px;
     border: 1px solid v.$color-black;
     border-radius: 4px;
     font-size: 16px;
