@@ -142,7 +142,16 @@
     }
 
     &:hover {
-      background-color: #f0e8dc;
+      background-color: v.$color-black;
+      opacity: 1; // _reset.scssのa:hover { opacity: 0.7; } を打ち消す
+
+      .p-recruit__link-text {
+        color: v.$color-white;
+      }
+
+      &::after {
+        background-image: url('../images/arrow-white.svg');
+      }
     }
 
     @media screen and (max-width: v.$bp-tb-max) {
@@ -154,6 +163,7 @@
     font-size: 20px;
     font-weight: 700;
     color: v.$color-black;
+    transition: color 0.3s ease;
 
   }
 
