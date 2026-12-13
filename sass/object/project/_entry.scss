@@ -410,6 +410,12 @@
       align-items: center;
       margin: 0;
     }
+
+    // テキスト（個人情報保護方針に同意する）だけ少し上へ
+    > span:not(.wpcf7-form-control-wrap) {
+      position: relative;
+      top: -1px;
+    }
   }
 
   // サンクスメッセージ
