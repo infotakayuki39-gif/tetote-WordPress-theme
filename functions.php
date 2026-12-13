@@ -85,6 +85,14 @@ document.addEventListener('wpcf7mailsent', function() {
 <?php
 });
 
+/* reCAPTCHA はフォームページのみ読み込む（CF7 は優先度20で全ページに読み込むため、それより後に外す） */
+add_action('wp_enqueue_scripts', function () {
+    if (!is_page(['entry', 'contact'])) {
+        wp_dequeue_script('wpcf7-recaptcha');
+        wp_dequeue_script('google-recaptcha');
+    }
+}, 100);
+
 /* スタッフ: ローマ字苗字フィールド（パンくず用） */
 add_action('acf/init', function () {
     if (!function_exists('acf_add_local_field_group')) {

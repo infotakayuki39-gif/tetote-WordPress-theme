@@ -316,6 +316,13 @@
       &:nth-child(4) {
         border-top: 1px solid v.$color-gold-light;
       }
+
+      // 1列表示では3番目の border-bottom と重なり2pxになるため消す
+      &:nth-child(4) {
+        @media screen and (max-width: v.$bp-tb-max) {
+          border-top: none;
+        }
+      }
     }
   
     &__link {

@@ -393,9 +393,22 @@
     color: v.$color-black;
     cursor: pointer;
     padding-right: 16px;
+    line-height: 1;
 
-    span {
-      margin-top: 1px;
+    // CF7 自動整形の <br> とラッパー要素を無効化し、チェックボックスとテキストを縦中央揃え
+    br {
+      display: none;
+    }
+
+    .wpcf7-form-control-wrap,
+    .wpcf7-form-control {
+      display: contents;
+    }
+
+    .wpcf7-list-item {
+      display: flex;
+      align-items: center;
+      margin: 0;
     }
   }
 

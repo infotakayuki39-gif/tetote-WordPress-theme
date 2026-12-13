@@ -78,10 +78,13 @@
       background-color: v.$color-white;
       display: block;
       padding: 2px 11px;
+      // 親が left:50% の絶対配置のため幅が親の半分に制限され、PC〜TBで意図しない改行が起きるのを防ぐ
+      white-space: nowrap;
 
       @media screen and (max-width: v.$bp-sp-max) {
         font-size: 24px;
         padding: 5px 8px;
+        white-space: normal;
       }
     }
 
